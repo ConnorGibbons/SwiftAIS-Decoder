@@ -24,7 +24,12 @@ func offlineDecode(fileURL: URL, args: Arguments) throws {
         do {
             let start = DispatchTime.now()
             let aisSentence = try AISNMEA0183Sentence(raw: sentenceAsString)
-            if let aisMessage = try decoder.inputSentence(sentence: aisSentence) { messages.append(aisMessage) }
+            if let aisMessage = try decoder.inputSentence(sentence: aisSentence) {
+                messages.append(aisMessage)
+                if(args.logDecodedMessages) {
+                    print(aisMessage.description())
+                }
+            }
             decodeTime += (Double(DispatchTime.now().uptimeNanoseconds - start.uptimeNanoseconds) / 1_000_000)
         }
         catch {
