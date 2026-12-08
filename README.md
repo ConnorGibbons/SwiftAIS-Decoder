@@ -1,17 +1,22 @@
 ** Work in Progress ** 
 
-SwiftAIS-Decoder decodes AIS NMEA 0183 sentences into meaningful vessel data. 
+SwiftAIS-Decoder decodes AIS NMEA 0183 sentences into meaningful vessel data. It supports all current AIS message types, 1-28. 
 
-Currently working on building out parsers for every AIS message type. Types 1-22 are supported at the moment.
-Afterwards, I plan on making the decoder networked so it can fit into a broader ecosystem:
+The repo is divided between a reusable library "SwiftAIS-Decoder", and a CLI utility using it, "SwiftAIS_DecoderCLI".
 
-**Input**
-Planning on adding a built in TCP-based server to receive & decode NMEA sentences from a client. (Possibly multiple clients -- looking into how this will work with sequence numbers and such)
+**SwiftAIS_DecoderCLI**
+This is the command-line utility for decoding AIS NMEA 0183 sentences with SwiftAIS-Decoder.
+It can be run with either live input, or offline from a file.
 
-**Output**
-SwiftAIS-Decoder will eventually act as a client for servers accepting decoded information. The goal is to allow the user to build a field --> json field name / type mapping so the decoder isn't restricted to a particular output format. 
+The offline path can be run as follows:
+./SwiftAISDecoderCLI -od <filepath>
 
-\*\*Note\*\* currently a lot of the message type inits are failable. I'd like to keep it that way, but the conditions under which they fail are too strict. Oftentimes transmitters will fill garbage in spots where data is missing, and small things such as enum values being out of range will cause the initializer to fail. At some point I'll change this to just keep & flag garbage values without aborting.
+This path can be run with the '-n' argument, which will print the descriptions of decoded messages to stdout.
+Upon reaching the end of the file, decoding statistics including message count, time (ms) per decoded message, and parsing errors. 
+
+On an M5 MacBook Air, I was able to get a speed of ~4.8µs/message. Note that the timing only includes time spent decoding (validating and parsing the NMEA sentence), so time spent reading the line from the file does *not* count towards this.
+
+
 
 
 Credit to the following sites/resources I used in the process:
