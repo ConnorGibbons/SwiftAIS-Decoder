@@ -40,7 +40,9 @@ There are a few things I intend on changing/adding here:
 
 
 
-Credit to the following sites/resources I used in the process:
+
+
+**Credit to the following sites/resources I used in the process:**
 * https://github.com/ukyg9e5r6k7gubiekd6/gpsd/blob/master/test/sample.aivdm -> Used this to get a lot of the sample data for message type parsing tests.
 - https://www.maritec.co.za/aisvdmvdodecoding -> Compared decoder output for verification
 - https://www.aggsoft.com/ais-decoder.htm -> Compared decoder output for verification
