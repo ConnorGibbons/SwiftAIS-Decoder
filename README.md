@@ -5,10 +5,12 @@ SwiftAIS-Decoder decodes AIS NMEA 0183 sentences into meaningful vessel data. It
 The repo is divided between a reusable library "SwiftAIS-Decoder", and a CLI utility using it, "SwiftAIS_DecoderCLI".
 
 **SwiftAIS_DecoderCLI**
+
 This is the command-line utility for decoding AIS NMEA 0183 sentences with SwiftAIS-Decoder.
 It can be run with either live input, or offline from a file.
 
 **Offline Input**
+
 The offline path can be run as follows:
 ./SwiftAISDecoderCLI -od <filepath>
 
@@ -18,6 +20,7 @@ Upon reaching the end of the file, decoding statistics including message count, 
 On an M5 MacBook Air, I was able to get a speed of ~4.8µs/message. Note that the timing only includes time spent decoding (validating and parsing the NMEA sentence), so time spent reading the line from the file does *not* count towards this.
 
 **Live Input**
+
 With the live input path, SwiftAIS\_DecoderCLI acts as a TCP client to accept sentences from a NMEA source. 
 For example, [SwiftAIS](https://github.com/ConnorGibbons/SwiftAIS) can use an SDR to receive AIS traffic, and output as NMEA 0183 to SwiftAIS\_DecoderCLI.
 
