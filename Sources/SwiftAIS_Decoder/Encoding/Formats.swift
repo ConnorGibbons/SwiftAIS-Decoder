@@ -11,7 +11,7 @@
 //
 //  Then, a struct conforming to Encodable that will be used to encode messages to the type.
 //  To use it, initialize an instance of this struct from an AISMessage and call .encode
-//  Ex. JSONEncoder().encode(GPSDJSON(message: x, source: "x", receivedAt: Date.now()))
+//  Ex. JSONEncoder().encode(GPSDJSON(message: x, source: "x", receivedAt: Date.now(), scaled: true))
 
 import Foundation
 
@@ -23,13 +23,16 @@ struct GPSDJSON: Encodable {
     let message: any AISMessage & GPSDEncodable
     let source: String
     let receivedAt: Date
-    let repeatIndicator: UInt8
+    let scaled: Bool
     
     private enum EnvelopeKeys: String, CodingKey {
         case aisClass = "class"
         case source = "device"
         case receivedAt = "rxTime"
+        case messageType = "type"
         case repeatIndicator = "repeat"
+        case mmsiNumber = "mmsi"
+        case scaled = "scaled"
     }
     
     func encode(to encoder: any Encoder) throws {
@@ -37,7 +40,10 @@ struct GPSDJSON: Encodable {
         try container.encode("AIS", forKey: .aisClass)
         try container.encode(source, forKey: .source)
         try container.encode(receivedAt, forKey: .receivedAt)
-        try container.encode(repeatIndicator, forKey: .repeatIndicator)
+        try container.encode(message.messageType.rawValue, forKey: .messageType)
+        try container.encode(message.repeatIndicator, forKey: .repeatIndicator)
+        try container.encode(message.mmsiNumber.value, forKey: .mmsiNumber)
+        try container.encode(scaled, forKey: .scaled)
         try message.encodeGPSD(to: encoder)
     }
     

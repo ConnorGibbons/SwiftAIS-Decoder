@@ -69,3 +69,16 @@ public struct BaseStationReport: AISMessage {
     
     
 }
+
+extension BaseStationReport {
+    private enum GPSDCodingKeys: String, CodingKey {
+        case timestamp = "timestamp" // year...second combined into one ISO 8601 string
+        case positionAccuracy = "accuracy"
+        case longitude = "lon"
+        case latitude = "lat"
+        case fixType = "epfd"
+        case fixTypeText = "epfd_text"
+        case raimFlag = "raim"
+        case radioStatus = "radio"
+    }
+}

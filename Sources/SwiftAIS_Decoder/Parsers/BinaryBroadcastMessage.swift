@@ -14,11 +14,11 @@ public struct BinaryBroadcastMessage: AISMessage {
     public let repeatIndicator: UInt8
     public let mmsiNumber: MMSI
     
-    public var spare: UInt8 // Pretty much nothing, just here because it's in the spec.
-    public var areaCode: DesignatedAreaCode
-    public var functionalID: UInt8
-    public var payload: BitBuffer
-    public var text: AISText? // Almost every message will not properly decode AISText here. Most payloads are a mixture of data types, far too many to write individual parsers for.
+    public let spare: UInt8 // Pretty much nothing, just here because it's in the spec.
+    public let areaCode: DesignatedAreaCode
+    public let functionalID: UInt8
+    public let payload: BitBuffer
+    public let text: AISText? // Almost every message will not properly decode AISText here. Most payloads are a mixture of data types, far too many to write individual parsers for.
     
     public init(bits: BitBuffer) throws(AISDecodingError) {
         guard bits.count >= 57 else { throw .payloadTooShort(field: "payload", bits: 56..<57, available: bits.count) } // Functional ID ends at bit 55, so this guard ensures there's at least 1 payload bit

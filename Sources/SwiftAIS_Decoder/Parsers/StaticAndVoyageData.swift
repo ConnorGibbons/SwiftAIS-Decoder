@@ -106,3 +106,24 @@ public struct StaticAndVoyageData: AISMessage {
     
 }
 
+extension StaticAndVoyageData {
+    private enum GPSDCodingKeys: String, CodingKey {
+        case imoNumber = "imo"
+        case aisVersion = "ais_version"
+        case callSign = "callsign"
+        case vesselName = "shipname"
+        case shipType = "shiptype"
+        case shipTypeText = "shiptype_text"
+        case dimensionToBow = "to_bow"
+        case dimensionToStern = "to_stern"
+        case dimensionToPort = "to_port"
+        case dimensionToStarboard = "to_starboard"
+        case fixType = "epfd"
+        case fixTypeText = "epfd_text"
+        case eta = "eta" // month...minute combined into one partial ISO 8601 string
+        case draught = "draught"
+        case destination = "destination"
+        case dte = "dte"
+    }
+}
+
