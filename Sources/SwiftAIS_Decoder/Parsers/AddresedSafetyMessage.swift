@@ -11,6 +11,7 @@ import SignalTools
 
 public struct AddresedSafetyMessage: AISMessage {
     public let messageType: AISMessageType
+    public let repeatIndicator: UInt8
     public let mmsiNumber: MMSI
 
     public let sequenceNumber: UInt8
@@ -24,6 +25,7 @@ public struct AddresedSafetyMessage: AISMessage {
         let messageType: AISMessageType = try bits.read(0...5, "messageType")
         guard messageType.rawValue == 12 else { throw .unexpectedMessageType(messageType.rawValue, expected: [12]) }
         self.messageType = messageType
+        self.repeatIndicator = try bits.read(6...7, "repeatIndicator")
 
         let mmsiBits: UInt32 = try bits.read(8...37, "mmsiNumber")
         self.mmsiNumber = MMSI(value: mmsiBits)
@@ -61,3 +63,4 @@ public struct AddresedSafetyMessage: AISMessage {
     
     
 }
+

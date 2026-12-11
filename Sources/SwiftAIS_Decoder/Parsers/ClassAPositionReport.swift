@@ -9,6 +9,7 @@ import SignalTools
 
 public struct ClassAPositionReport: AISMessage {
     public let messageType: AISMessageType
+    public let repeatIndicator: UInt8
     public let mmsiNumber: MMSI
     
     public let navStatus: NavigationStatus
@@ -24,13 +25,14 @@ public struct ClassAPositionReport: AISMessage {
     public let spare: SpareData
     public let raimFlag: RAIMFlag
     public let radioStatus: RadioStatus
-    
+
     public init(bits: BitBuffer) throws(AISDecodingError) {
         let messageType: AISMessageType = try bits.read(0...5, "messageType")
         guard [1,2,3].contains(messageType.rawValue) else {
             throw .unexpectedMessageType(messageType.rawValue, expected: [1,2,3])
         }
         self.messageType = messageType
+        self.repeatIndicator = try bits.read(6...7, "repeatIndicator")
 
         let mmsiBits: UInt32 = try bits.read(8...37, "mmsiNumber")
         self.mmsiNumber = MMSI(value: mmsiBits)
@@ -83,4 +85,22 @@ public struct ClassAPositionReport: AISMessage {
         ] as [String]).joined(separator: "\n")
     }
     
+}
+
+extension ClassAPositionReport {
+    private enum GPSDCodingKeys: String, CodingKey {
+        case navStatus = "status"
+        case navStatusText = "status_text"
+        case rateOfTurn = "turn"
+        case speedOverGround = "speed"
+        case positionAccuracy = "accuracy"
+        case longitude = "lon"
+        case latitude = "lat"
+        case courseOverGround = "course"
+        case trueHeading = "heading"
+        case timestamp = "second"
+        case maneuverIndicator = "maneuver"
+        case raimFlag = "raim"
+        case radioStatus = "radio"
+    }
 }

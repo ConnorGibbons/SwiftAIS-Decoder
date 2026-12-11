@@ -11,6 +11,7 @@ import SignalTools
 
 public struct ClassBExtendedPositionReport: AISMessage {
     public let messageType: AISMessageType
+    public let repeatIndicator: UInt8
     public let mmsiNumber: MMSI
     
     public let regionalReserved1: UInt8 // As with non-extended (type 18), not sure what this is used for
@@ -38,6 +39,7 @@ public struct ClassBExtendedPositionReport: AISMessage {
         let messageType: AISMessageType = try bits.read(0...5, "messageType")
         guard messageType.rawValue == 19 else { throw .unexpectedMessageType(messageType.rawValue, expected: [19]) }
         self.messageType = messageType
+        self.repeatIndicator = try bits.read(6...7, "repeatIndicator")
 
         let mmsiBits: UInt32 = try bits.read(8...37, "mmsiNumber")
         self.mmsiNumber = MMSI(value: mmsiBits)

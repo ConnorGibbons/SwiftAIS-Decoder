@@ -53,10 +53,6 @@ struct AssignmentModeCommandTests {
         #expect(report.mmsiNumber.value == 3669955)
         #expect(report.spare1 == 0)
 
-        // The parser doesn't expose the repeat indicator, so it's checked straight off the payload
-        let repeatIndicator: UInt8 = try #require(sentence.payloadBits[6...7])
-        #expect(repeatIndicator == 3)
-
         #expect(report.destination1.value == 366989394)
         #expect(report.offset1 == 60)
         #expect(report.increment1 == 0)

@@ -11,6 +11,7 @@ import SignalTools
 
 public struct BinaryAddressedMessage: AISMessage {
     public let messageType: AISMessageType
+    public let repeatIndicator: UInt8
     public let mmsiNumber: MMSI
     
     public var destinationMMSI: MMSI
@@ -27,6 +28,7 @@ public struct BinaryAddressedMessage: AISMessage {
         let messageType: AISMessageType = try bits.read(0...5, "messageType")
         guard messageType.rawValue == 6 else { throw .unexpectedMessageType(messageType.rawValue, expected: [6]) }
         self.messageType = messageType
+        self.repeatIndicator = try bits.read(6...7, "repeatIndicator")
 
         let mmsiBits: UInt32 = try bits.read(8...37, "mmsiNumber")
         self.mmsiNumber = MMSI(value: mmsiBits)

@@ -11,6 +11,7 @@ import SignalTools
 
 public struct AidToNavigationReport: AISMessage {
     public let messageType: AISMessageType
+    public let repeatIndicator: UInt8
     public let mmsiNumber: MMSI
     
     public let aidType: AtoNType
@@ -36,6 +37,7 @@ public struct AidToNavigationReport: AISMessage {
         let messageType: AISMessageType = try bits.read(0...5, "messageType")
         guard messageType.rawValue == 21 else { throw .unexpectedMessageType(messageType.rawValue, expected: [21]) }
         self.messageType = messageType
+        self.repeatIndicator = try bits.read(6...7, "repeatIndicator")
 
         let mmsiBits: UInt32 = try bits.read(8...37, "mmsiNumber")
         self.mmsiNumber = MMSI(value: mmsiBits)

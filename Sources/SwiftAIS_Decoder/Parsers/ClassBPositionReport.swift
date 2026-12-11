@@ -11,6 +11,7 @@ import SignalTools
 
 public struct ClassBPositionReport: AISMessage {
     public let messageType: AISMessageType
+    public let repeatIndicator: UInt8
     public let mmsiNumber: MMSI
     
     public let regionalReserved1: UInt8 // I'm not sure what this field is actually used for but it's here
@@ -35,6 +36,7 @@ public struct ClassBPositionReport: AISMessage {
         let messageType: AISMessageType = try bits.read(0...5, "messageType")
         guard messageType.rawValue == 18 else { throw .unexpectedMessageType(messageType.rawValue, expected: [18]) }
         self.messageType = messageType
+        self.repeatIndicator = try bits.read(6...7, "repeatIndicator")
 
         let mmsiBits: UInt32 = try bits.read(8...37, "mmsiNumber")
         self.mmsiNumber = MMSI(value: mmsiBits)

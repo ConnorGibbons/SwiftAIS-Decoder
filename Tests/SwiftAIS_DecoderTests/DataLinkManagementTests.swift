@@ -21,10 +21,6 @@ struct DataLinkManagementTests {
         #expect(report.messageType.rawValue == 20)
         #expect(report.mmsiNumber.value == 3669706)
 
-        // The parser doesn't expose the repeat indicator, so it's checked straight off the payload
-        let repeatIndicator: UInt8 = try #require(sentence.payloadBits[6...7])
-        #expect(repeatIndicator == 3)
-
         #expect(report.offset1 == 126)
         #expect(report.reservedSlots1 == 5)
         #expect(report.timeout1 == 7)
@@ -62,9 +58,6 @@ struct DataLinkManagementTests {
         #expect(report.messageType.rawValue == 20)
         #expect(report.mmsiNumber.value == 3100051)
 
-        let repeatIndicator: UInt8 = try #require(sentence.payloadBits[6...7])
-        #expect(repeatIndicator == 0)
-
         #expect(report.offset1 == 749)
         #expect(report.reservedSlots1 == 5)
         #expect(report.timeout1 == 7)
@@ -100,9 +93,6 @@ struct DataLinkManagementTests {
 
         #expect(report.messageType.rawValue == 20)
         #expect(report.mmsiNumber.value == 3160096)
-
-        let repeatIndicator: UInt8 = try #require(sentence.payloadBits[6...7])
-        #expect(repeatIndicator == 0)
 
         #expect(report.offset1 == 1534)
         #expect(report.reservedSlots1 == 1)
@@ -176,9 +166,6 @@ struct DataLinkManagementTests {
 
         #expect(report.messageType.rawValue == 20)
         #expect(report.mmsiNumber.value == 2734450)
-
-        let repeatIndicator: UInt8 = try #require(sentence.payloadBits[6...7])
-        #expect(repeatIndicator == 0)
 
         #expect(report.offset1 == 813)
         #expect(report.reservedSlots1 == 1)

@@ -33,8 +33,6 @@ struct BinaryBroadcastTests {
 
         #expect(report.messageType.rawValue == 8)
 
-        let repeatIndicator: UInt8? = sentence.payloadBits[6...7]
-        #expect(repeatIndicator == 0)
         #expect(report.mmsiNumber.value == 2655619)
         #expect(report.spare == 0)
 

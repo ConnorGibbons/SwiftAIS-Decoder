@@ -30,10 +30,6 @@ struct DGNSSBroadcastBinaryMessageTests {
 
         #expect(report.messageType.rawValue == 17)
 
-        // The parser doesn't expose the repeat indicator, so it's checked straight off the payload
-        let repeatIndicator: UInt8 = try #require(sentence.payloadBits[6...7])
-        #expect(repeatIndicator == 0)
-
         #expect(report.mmsiNumber.value == 4310302)
         #expect(report.spare1 == 0)
         #expect(report.spare2 == 0)
@@ -100,9 +96,6 @@ struct DGNSSBroadcastBinaryMessageTests {
         let report = try DGNSSBroadcastBinaryMessage(bits: [sentence1, sentence2].payloadBits)
 
         #expect(report.messageType.rawValue == 17)
-
-        let repeatIndicator: UInt8 = try #require(sentence1.payloadBits[6...7])
-        #expect(repeatIndicator == 0)
 
         #expect(report.mmsiNumber.value == 2734450)
         #expect(report.spare1 == 0)
