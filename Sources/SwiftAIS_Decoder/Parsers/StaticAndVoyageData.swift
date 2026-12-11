@@ -87,6 +87,7 @@ public struct StaticAndVoyageData: AISMessage {
     public func description() -> String {
         return ([
             "*** \(messageType.description) (Type \(messageType.rawValue)) ***",
+            row("Repeat Indicator:", "\(repeatIndicator)"),
             row("MMSI:", mmsiNumber.description),
             row("AIS Version:", "\(aisVersion)"),
             row("IMO Number:", "\(imoNumber)"),

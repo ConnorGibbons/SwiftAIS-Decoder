@@ -16,6 +16,7 @@ struct AidToNavigationReportTests {
 
         #expect(report.messageType.rawValue == 21)
         #expect(report.mmsiNumber.value == 79)
+        #expect(report.repeatIndicator == 0)
 
         #expect(report.aidType == .referencePoint)
         #expect(report.name.text == "V-79@@@@@@@@@@@@@@@@")
@@ -54,6 +55,7 @@ struct AidToNavigationReportTests {
 
         #expect(report.messageType.rawValue == 21)
         #expect(report.mmsiNumber.value == 992111811)
+        #expect(report.repeatIndicator == 0)
 
         #expect(report.aidType == .fixedOffshoreStructure)
         #expect(report.name.text == "BARD1 WINDFARM NE@@@")
@@ -95,6 +97,7 @@ struct AidToNavigationReportTests {
 
         #expect(report.messageType.rawValue == 21)
         #expect(report.mmsiNumber.value == 316021442)
+        #expect(report.repeatIndicator == 0)
 
         #expect(report.aidType == .referencePoint)
         #expect(report.name.text == "DFO2@@@@@@@@@@@@@@@@")
@@ -131,6 +134,7 @@ struct AidToNavigationReportTests {
 
         #expect(report.messageType.rawValue == 21)
         #expect(report.mmsiNumber.value == 4000003)
+        #expect(report.repeatIndicator == 0)
 
         #expect(report.aidType == .specialMark)
         #expect(report.name.text == "IBC G BUOY@?????????")

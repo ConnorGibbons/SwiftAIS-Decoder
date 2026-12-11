@@ -19,6 +19,7 @@ struct UTCDateInquiryResponseTests {
 
         #expect(report.messageType.rawValue == 11)
         #expect(report.mmsiNumber.value == 4133412)
+        #expect(report.repeatIndicator == 0)
         #expect(report.year.year == 2012)
         #expect(report.month.month == 3)
         #expect(report.day.day == 14)

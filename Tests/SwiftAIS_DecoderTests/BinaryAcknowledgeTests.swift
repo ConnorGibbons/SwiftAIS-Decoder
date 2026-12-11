@@ -17,6 +17,7 @@ struct BinaryAcknowledgeTests {
 
         #expect(report.messageType.rawValue == 7)
         #expect(report.mmsiNumber.value == 2138496)
+        #expect(report.repeatIndicator == 0)
         #expect(report.mmsis.count == 1)
         #expect(report.mmsis.first?.value == 2492417)
 
@@ -31,6 +32,7 @@ struct BinaryAcknowledgeTests {
 
         #expect(report.messageType.rawValue == 7)
         #expect(report.mmsiNumber.value == 2655651)
+        #expect(report.repeatIndicator == 0)
         #expect(report.mmsis.count == 1)
         #expect(report.mmsis.first?.value == 265538450)
 
@@ -49,6 +51,7 @@ struct BinaryAcknowledgeTests {
 
         #expect(report.messageType.rawValue == 7)
         #expect(report.mmsiNumber.value == 655901842)
+        #expect(report.repeatIndicator == 1)
         #expect(report.mmsis.count == 2)
         #expect(report.mmsis.map(\.value) == [158483613, 321823389])
 
@@ -69,6 +72,7 @@ struct BinaryAcknowledgeTests {
 
         #expect(report.messageType.rawValue == 7)
         #expect(report.mmsiNumber.value == 777888999)
+        #expect(report.repeatIndicator == 0)
         #expect(report.mmsis.count == 2)
         #expect(report.mmsis.map(\.value) == [412000000, 412000001])
 

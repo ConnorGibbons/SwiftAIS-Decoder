@@ -20,6 +20,7 @@ struct StaticAndVoyageDataTests {
 
         #expect(report.messageType.rawValue == 5)
         #expect(report.mmsiNumber.value == 258315000)
+        #expect(report.repeatIndicator == 0)
 
         // AIS version indicator — 0 (station compliant with ITU-R M.1371-1)
         #expect(report.aisVersion == .standard)
@@ -64,6 +65,7 @@ struct StaticAndVoyageDataTests {
 
         #expect(report.messageType.rawValue == 5)
         #expect(report.mmsiNumber.value == 205365700)
+        #expect(report.repeatIndicator == 0)
         #expect(report.aisVersion == .future)
         #expect(report.imoNumber == 0)
 
@@ -108,6 +110,7 @@ struct StaticAndVoyageDataTests {
 
         #expect(report.messageType.rawValue == 5)
         #expect(report.mmsiNumber.value == 367006780)
+        #expect(report.repeatIndicator == 0)
 
         // AIS version indicator — 0 (station compliant with ITU-R M.1371-1)
         #expect(report.aisVersion == .standard)

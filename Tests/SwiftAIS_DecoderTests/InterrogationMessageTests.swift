@@ -21,6 +21,7 @@ struct InterrogationMessageTests {
 
         #expect(report.messageType.rawValue == 15)
         #expect(report.mmsiNumber.value == 368578000)
+        #expect(report.repeatIndicator == 0)
         #expect(report.interrogatedMMSI_1.value == 5158)
         #expect(report.requestedMessageType_1 == .staticAndVoyageRelatedData)
         #expect(report.slotOffset_1 == 0)
@@ -52,6 +53,7 @@ struct InterrogationMessageTests {
 
         #expect(report.messageType.rawValue == 15)
         #expect(report.mmsiNumber.value == 367036840)
+        #expect(report.repeatIndicator == 0)
         #expect(report.interrogatedMMSI_1.value == 306131000)
         #expect(report.requestedMessageType_1 == .staticAndVoyageRelatedData)
         #expect(report.slotOffset_1 == 0)
@@ -83,6 +85,7 @@ struct InterrogationMessageTests {
 
         #expect(report.messageType.rawValue == 15)
         #expect(report.mmsiNumber.value == 3669720)
+        #expect(report.repeatIndicator == 3)
 
         #expect(report.interrogatedMMSI_1.value == 367014320)
         #expect(report.requestedMessageType_1 == .positionReportClassAResponseToInterrogation)

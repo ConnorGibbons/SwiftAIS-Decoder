@@ -59,6 +59,7 @@ public struct AircraftPositionReport: AISMessage {
     public func description() -> String {
         return ([
             "*** \(messageType.description) (Type \(messageType.rawValue)) ***",
+            row("Repeat Indicator:", "\(repeatIndicator)"),
             row("MMSI:", mmsiNumber.description),
             row("Altitude:", altitudeDescription),
             row("Speed Over Ground:", speedOverGroundDescription),

@@ -34,6 +34,7 @@ struct MultiSlotBinaryMessageTests {
         #expect(report.messageType.rawValue == 26)
 
         #expect(report.mmsiNumber.value == 137920605)
+        #expect(report.repeatIndicator == 1)
 
         #expect(report.addressed == .addressed)
         #expect(report.structuredFlag == .structured)

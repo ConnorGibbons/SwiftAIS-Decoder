@@ -34,6 +34,7 @@ struct BinaryBroadcastTests {
         #expect(report.messageType.rawValue == 8)
 
         #expect(report.mmsiNumber.value == 2655619)
+        #expect(report.repeatIndicator == 0)
         #expect(report.spare == 0)
 
         // Application ID 75 = DAC (10 bits) << 6 | FI (6 bits): DAC 1, FI 11.

@@ -18,6 +18,7 @@ struct ClassBPositionReportTests {
 
         #expect(report.messageType.rawValue == 18)
         #expect(report.mmsiNumber.value == 268)
+        #expect(report.repeatIndicator == 0)
         #expect(report.regionalReserved1 == 0)
 
         #expect(report.speedOverGround.rawValue == 80)
@@ -73,6 +74,7 @@ struct ClassBPositionReportTests {
 
         #expect(report.messageType.rawValue == 18)
         #expect(report.mmsiNumber.value == 257357120)
+        #expect(report.repeatIndicator == 0)
         #expect(report.regionalReserved1 == 0)
 
         #expect(report.speedOverGround.rawValue == 57)
@@ -121,6 +123,7 @@ struct ClassBPositionReportTests {
 
         #expect(report.messageType.rawValue == 18)
         #expect(report.mmsiNumber.value == 244060919)
+        #expect(report.repeatIndicator == 0)
         #expect(report.regionalReserved1 == 0)
 
         #expect(report.speedOverGround.rawValue == 0)

@@ -19,6 +19,7 @@ struct SafetyRelatedAcknowledgeTests {
 
         #expect(report.messageType.rawValue == 13)
         #expect(report.mmsiNumber.value == 211378120)
+        #expect(report.repeatIndicator == 0)
 
         // Acknowledged destinations. The payload is exactly 72 bits (40-bit header + one 30-bit
         // MMSI + a 2-bit sequence number), so there is room for only one destination.

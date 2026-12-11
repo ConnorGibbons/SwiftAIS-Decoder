@@ -55,6 +55,7 @@ public struct UTCDateInquiryResponse: AISMessage {
     public func description() -> String {
         return ([
             "*** \(messageType.description) (Type \(messageType.rawValue)) ***",
+            row("Repeat Indicator:", "\(repeatIndicator)"),
             row("MMSI:", mmsiNumber.description),
             row("Time (UTC):", dateStringFromUTCElements(year: self.year, month: self.month, day: self.day, hour: self.hour, minute: self.minute, second: self.second)),
             row("Latitude:", latitude.description),

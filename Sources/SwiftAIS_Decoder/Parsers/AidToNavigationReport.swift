@@ -83,6 +83,7 @@ public struct AidToNavigationReport: AISMessage {
     public func description() -> String {
         return ([
             "*** \(messageType.description) (Type \(messageType.rawValue)) ***",
+            row("Repeat Indicator:", "\(repeatIndicator)"),
             row("MMSI:", mmsiNumber.description),
             row("Aid Type:", aidType.description),
             row("Name:", fullName),

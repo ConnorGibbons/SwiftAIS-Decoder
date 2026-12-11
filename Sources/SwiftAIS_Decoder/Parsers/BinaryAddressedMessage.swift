@@ -56,6 +56,7 @@ public struct BinaryAddressedMessage: AISMessage {
     public func description() -> String {
         return ([
             "*** \(messageType.description) (Type \(messageType.rawValue)) ***",
+            row("Repeat Indicator:", "\(repeatIndicator)"),
             row("MMSI:", mmsiNumber.description),
             row("Destination MMSI:", destinationMMSI.description),
             row("Retransmit:", retransmit.description),

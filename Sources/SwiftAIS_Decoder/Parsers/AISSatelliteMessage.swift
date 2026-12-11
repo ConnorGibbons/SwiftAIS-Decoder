@@ -59,6 +59,7 @@ public struct AISSatelliteMessage: AISMessage {
     public func description() -> String {
         return ([
             "*** \(messageType.description) (Type \(messageType.rawValue)) ***",
+            row("Repeat Indicator:", "\(repeatIndicator)"),
             row("MMSI:", mmsiNumber.description),
             row("Navigation Status:", navigationStatus.description),
             row("Speed Over Ground:", speedOverGround.description),

@@ -24,6 +24,7 @@ struct AssignmentModeCommandTests {
 
         #expect(report.messageType.rawValue == 16)
         #expect(report.mmsiNumber.value == 2053501)
+        #expect(report.repeatIndicator == 0)
         #expect(report.spare1 == 0)
 
         #expect(report.destination1.value == 224251000)
@@ -51,6 +52,7 @@ struct AssignmentModeCommandTests {
 
         #expect(report.messageType.rawValue == 16)
         #expect(report.mmsiNumber.value == 3669955)
+        #expect(report.repeatIndicator == 3)
         #expect(report.spare1 == 0)
 
         #expect(report.destination1.value == 366989394)

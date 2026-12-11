@@ -18,6 +18,7 @@ struct AddressedSafetyMessageTests {
 
         #expect(report.messageType.rawValue == 12)
         #expect(report.mmsiNumber.value == 2275200)
+        #expect(report.repeatIndicator == 0)
         #expect(report.sequenceNumber == 0)
         #expect(report.destinationMMSI.value == 215724000)
         #expect(report.retransmit == .notRetransmitted)
@@ -42,6 +43,7 @@ struct AddressedSafetyMessageTests {
 
         #expect(report.messageType.rawValue == 12)
         #expect(report.mmsiNumber.value == 351853000)
+        #expect(report.repeatIndicator == 0)
         #expect(report.sequenceNumber == 1)
         #expect(report.destinationMMSI.value == 351809000)
         #expect(report.retransmit == .notRetransmitted)
@@ -67,6 +69,7 @@ struct AddressedSafetyMessageTests {
 
         #expect(report.messageType.rawValue == 12)
         #expect(report.mmsiNumber.value == 271002099)
+        #expect(report.repeatIndicator == 0)
         #expect(report.sequenceNumber == 0)
         #expect(report.destinationMMSI.value == 271002111)
         #expect(report.retransmit == .retransmitted)
@@ -91,6 +94,7 @@ struct AddressedSafetyMessageTests {
 
         #expect(report.messageType.rawValue == 12)
         #expect(report.mmsiNumber.value == 211217560)
+        #expect(report.repeatIndicator == 0)
         #expect(report.sequenceNumber == 2)
         #expect(report.destinationMMSI.value == 211378120)
         #expect(report.retransmit == .notRetransmitted)

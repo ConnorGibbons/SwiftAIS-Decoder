@@ -47,6 +47,7 @@ public struct BinaryAcknowledge: AISMessage {
         }
         return ([
             "*** \(messageType.description) (Type \(messageType.rawValue)) ***",
+            row("Repeat Indicator:", "\(repeatIndicator)"),
             row("MMSI:", mmsiNumber.description),
             row("Acknowledged MMSIs:", acknowledged)
         ] as [String]).joined(separator: "\n")

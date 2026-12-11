@@ -21,6 +21,7 @@ struct SafetyBroadcastMessageTests {
 
         #expect(report.messageType.rawValue == 14)
         #expect(report.mmsiNumber.value == 351809000)
+        #expect(report.repeatIndicator == 0)
         #expect(report.spare == 0)
 
         // Safety-related text — the fill bits leave a partial trailing character that shouldn't be decoded
@@ -43,6 +44,7 @@ struct SafetyBroadcastMessageTests {
 
         #expect(report.messageType.rawValue == 14)
         #expect(report.mmsiNumber.value == 237008900)
+        #expect(report.repeatIndicator == 0)
         #expect(report.spare == 0)
 
         let text = try #require(report.text, "The payload should decode as 6-bit ASCII")
@@ -64,6 +66,7 @@ struct SafetyBroadcastMessageTests {
 
         #expect(report.messageType.rawValue == 14)
         #expect(report.mmsiNumber.value == 899646391)
+        #expect(report.repeatIndicator == 1)
 
         // Spare — 1 for this message, unlike the single-fragment examples above
         #expect(report.spare == 1)

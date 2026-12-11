@@ -62,6 +62,7 @@ public struct SingleSlotAidToNavigationReport: AISMessage {
     public func description() -> String {
         return ([
             "*** \(messageType.description) (Type \(messageType.rawValue)) ***",
+            row("Repeat Indicator:", "\(repeatIndicator)"),
             row("MMSI:", mmsiNumber.description),
             row("Timestamp:", timeStamp.description),
             row("Latitude:", latitude.description),

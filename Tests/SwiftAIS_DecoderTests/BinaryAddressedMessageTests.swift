@@ -17,6 +17,7 @@ struct BinaryAddressedMessageTests {
 
         #expect(report.messageType.rawValue == 6)
         #expect(report.mmsiNumber.value == 2444000)
+        #expect(report.repeatIndicator == 3)
         #expect(report.destinationMMSI.value == 563219000)
         #expect(report.retransmit.rawValue == true)
         #expect(report.spare == false)

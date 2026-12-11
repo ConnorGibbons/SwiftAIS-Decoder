@@ -95,6 +95,8 @@ struct StaticDataReportTests {
 
         #expect(partA.mmsiNumber.value == 271041815)
         #expect(partB.mmsiNumber.value == 271041815)
+        #expect(partA.repeatIndicator == 0)
+        #expect(partB.repeatIndicator == 0)
         #expect(partA.mmsiNumber.country == "Republic of Turkiye")
 
         #expect(partA.messageType.rawValue == 24)

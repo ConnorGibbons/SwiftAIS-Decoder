@@ -23,11 +23,13 @@ struct GPSDJSON: Encodable {
     let message: any AISMessage & GPSDEncodable
     let source: String
     let receivedAt: Date
+    let repeatIndicator: UInt8
     
     private enum EnvelopeKeys: String, CodingKey {
         case aisClass = "class"
         case source = "device"
         case receivedAt = "rxTime"
+        case repeatIndicator = "repeat"
     }
     
     func encode(to encoder: any Encoder) throws {
@@ -35,6 +37,7 @@ struct GPSDJSON: Encodable {
         try container.encode("AIS", forKey: .aisClass)
         try container.encode(source, forKey: .source)
         try container.encode(receivedAt, forKey: .receivedAt)
+        try container.encode(repeatIndicator, forKey: .repeatIndicator)
         try message.encodeGPSD(to: encoder)
     }
     

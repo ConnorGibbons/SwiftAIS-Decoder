@@ -20,6 +20,7 @@ struct DataLinkManagementTests {
 
         #expect(report.messageType.rawValue == 20)
         #expect(report.mmsiNumber.value == 3669706)
+        #expect(report.repeatIndicator == 3)
 
         #expect(report.offset1 == 126)
         #expect(report.reservedSlots1 == 5)
@@ -57,6 +58,7 @@ struct DataLinkManagementTests {
 
         #expect(report.messageType.rawValue == 20)
         #expect(report.mmsiNumber.value == 3100051)
+        #expect(report.repeatIndicator == 0)
 
         #expect(report.offset1 == 749)
         #expect(report.reservedSlots1 == 5)
@@ -93,6 +95,7 @@ struct DataLinkManagementTests {
 
         #expect(report.messageType.rawValue == 20)
         #expect(report.mmsiNumber.value == 3160096)
+        #expect(report.repeatIndicator == 0)
 
         #expect(report.offset1 == 1534)
         #expect(report.reservedSlots1 == 1)
@@ -129,6 +132,7 @@ struct DataLinkManagementTests {
 
         #expect(report.messageType.rawValue == 20)
         #expect(report.mmsiNumber.value == 2243302)
+        #expect(report.repeatIndicator == 0)
 
         #expect(report.offset1 == 125)
         #expect(report.reservedSlots1 == 5)
@@ -166,6 +170,7 @@ struct DataLinkManagementTests {
 
         #expect(report.messageType.rawValue == 20)
         #expect(report.mmsiNumber.value == 2734450)
+        #expect(report.repeatIndicator == 0)
 
         #expect(report.offset1 == 813)
         #expect(report.reservedSlots1 == 1)

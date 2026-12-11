@@ -19,6 +19,7 @@ struct AISSatelliteMessageTests {
         #expect(sentence.channel == .B)
         #expect(report.messageType.rawValue == 27)
         #expect(report.mmsiNumber.value == 538005120)
+        #expect(report.repeatIndicator == 0)
 
         #expect(report.positionAccuracy == .highAccuracy)
         #expect(report.raimFlag == .notInUse)
@@ -52,6 +53,7 @@ struct AISSatelliteMessageTests {
         #expect(sentence.channel == .A)
         #expect(report.messageType.rawValue == 27)
         #expect(report.mmsiNumber.value == 698845690)
+        #expect(report.repeatIndicator == 3)
 
         #expect(report.positionAccuracy == .highAccuracy)
         #expect(report.raimFlag == .notInUse)

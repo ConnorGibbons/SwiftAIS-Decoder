@@ -20,6 +20,7 @@ struct ChannelManagementTests {
         #expect(report.messageType.rawValue == 22)
 
         #expect(report.mmsiNumber.value == 3160063)
+        #expect(report.repeatIndicator == 0)
 
         #expect(report.channelA.channel == 2087)
         #expect(report.channelB.channel == 2088)
@@ -57,6 +58,7 @@ struct ChannelManagementTests {
         #expect(report.messageType.rawValue == 22)
 
         #expect(report.mmsiNumber.value == 3160140)
+        #expect(report.repeatIndicator == 0)
 
         #expect(report.channelA.channel == 2087)
         #expect(report.channelB.channel == 2088)

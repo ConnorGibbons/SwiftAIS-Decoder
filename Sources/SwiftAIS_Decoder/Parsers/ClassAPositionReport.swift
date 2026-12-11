@@ -69,6 +69,7 @@ public struct ClassAPositionReport: AISMessage {
     public func description() -> String {
         return ([
             "*** \(messageType.description) (Type \(messageType.rawValue)) ***",
+            row("Repeat Indicator:", "\(repeatIndicator)"),
             row("MMSI:", mmsiNumber.description),
             row("Navigation Status:", navStatus.description),
             row("Rate of Turn:", rateOfTurn.description),

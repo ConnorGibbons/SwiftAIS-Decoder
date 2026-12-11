@@ -31,6 +31,7 @@ struct DGNSSBroadcastBinaryMessageTests {
         #expect(report.messageType.rawValue == 17)
 
         #expect(report.mmsiNumber.value == 4310302)
+        #expect(report.repeatIndicator == 0)
         #expect(report.spare1 == 0)
         #expect(report.spare2 == 0)
 
@@ -98,6 +99,7 @@ struct DGNSSBroadcastBinaryMessageTests {
         #expect(report.messageType.rawValue == 17)
 
         #expect(report.mmsiNumber.value == 2734450)
+        #expect(report.repeatIndicator == 0)
         #expect(report.spare1 == 0)
         #expect(report.spare2 == 0)
 

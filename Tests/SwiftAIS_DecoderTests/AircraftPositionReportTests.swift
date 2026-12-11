@@ -18,6 +18,7 @@ struct AircraftPositionReportTests {
 
         #expect(report.messageType.rawValue == 9)
         #expect(report.mmsiNumber.value == 111232506)
+        #expect(report.repeatIndicator == 0)
 
         // Altitude — meters
         #expect(report.altitude == 582)
@@ -76,6 +77,7 @@ struct AircraftPositionReportTests {
 
         // Same aircraft as the first example
         #expect(report.mmsiNumber.value == 111232506)
+        #expect(report.repeatIndicator == 0)
 
         // Altitude — meters; 4095 would mean "not available"
         #expect(report.altitude == 584)

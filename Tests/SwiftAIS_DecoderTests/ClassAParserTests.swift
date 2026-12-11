@@ -18,6 +18,7 @@ struct ClassAParserTests {
         let report = try ClassAPositionReport(bits: sentence.payloadBits)
 
         #expect(report.mmsiNumber.value == 477553000)
+        #expect(report.repeatIndicator == 0)
         #expect(report.navStatus == .moored)
 
         #expect(report.rateOfTurn.rawValue == 0)
@@ -60,6 +61,7 @@ struct ClassAParserTests {
         let report = try ClassAPositionReport(bits: sentence.payloadBits)
 
         #expect(report.mmsiNumber.value == 366913120)
+        #expect(report.repeatIndicator == 0)
         #expect(report.navStatus == .underWayUsingEngine)
 
         #expect(report.rateOfTurn.rawValue == 0)

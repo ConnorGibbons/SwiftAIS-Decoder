@@ -17,6 +17,7 @@ struct BaseStationReportTests {
 
         #expect(report.messageType.rawValue == 4)
         #expect(report.mmsiNumber.value == 2112493)
+        #expect(report.repeatIndicator == 0)
         #expect(report.year.year == 2012)
         #expect(report.month.month == 3)
         #expect(report.day.day == 14)

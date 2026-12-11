@@ -34,6 +34,7 @@ struct SingleSlotBinaryMessageTests {
         #expect(report.messageType.rawValue == 25)
 
         #expect(report.mmsiNumber.value == 440006460)
+        #expect(report.repeatIndicator == 0)
 
         #expect(report.addressed == .addressed)
         #expect(report.structuredFlag == .unstructured)
@@ -86,6 +87,7 @@ struct SingleSlotBinaryMessageTests {
         #expect(report.messageType.rawValue == 25)
 
         #expect(report.mmsiNumber.value == 563648328)
+        #expect(report.repeatIndicator == 0)
 
         #expect(report.addressed == .broadcast)
         #expect(report.structuredFlag == .structured)
@@ -135,6 +137,7 @@ struct SingleSlotBinaryMessageTests {
         #expect(report.messageType.rawValue == 25)
 
         #expect(report.mmsiNumber.value == 440002170)
+        #expect(report.repeatIndicator == 0)
 
         #expect(report.addressed == .broadcast)
         #expect(report.structuredFlag == .unstructured)

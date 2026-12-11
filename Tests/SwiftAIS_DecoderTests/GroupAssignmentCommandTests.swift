@@ -20,6 +20,7 @@ struct GroupAssignmentCommandTests {
 
         #expect(report.messageType.rawValue == 23)
         #expect(report.mmsiNumber.value == 2268120)
+        #expect(report.repeatIndicator == 0)
         #expect(report.spare1 == 0)
 
         #expect(report.region.longitudeNE.degrees?.rounded(toPlaces: 6) == 2.63)

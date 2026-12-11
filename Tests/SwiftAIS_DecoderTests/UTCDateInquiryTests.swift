@@ -17,6 +17,7 @@ struct UTCDateInquiryTests {
 
         #expect(report.messageType.rawValue == 10)
         #expect(report.mmsiNumber.value == 538090168)
+        #expect(report.repeatIndicator == 0)
         #expect(report.destinationMMSI.value == 352324000)
         #expect(report.spare1 == 0)
         #expect(report.spare2 == 0)
@@ -33,6 +34,7 @@ struct UTCDateInquiryTests {
 
         #expect(report.messageType.rawValue == 10)
         #expect(report.mmsiNumber.value == 538090168)
+        #expect(report.repeatIndicator == 0)
         #expect(report.destinationMMSI.value == 240897000)
         #expect(report.spare1 == 0)
         #expect(report.spare2 == 0)
@@ -50,6 +52,7 @@ struct UTCDateInquiryTests {
 
         #expect(report.messageType.rawValue == 10)
         #expect(report.mmsiNumber.value == 538002009)
+        #expect(report.repeatIndicator == 0)
         #expect(report.destinationMMSI.value == 240132000)
         #expect(report.spare1 == 0)
         #expect(report.spare2 == 0)

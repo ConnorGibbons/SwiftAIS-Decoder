@@ -89,6 +89,7 @@ public struct ChannelManagement: AISMessage {
     public func description() -> String {
         var rows: [String] = [
             "*** \(messageType.description) (Type \(messageType.rawValue)) ***",
+            row("Repeat Indicator:", "\(repeatIndicator)"),
             row("MMSI:", mmsiNumber.description),
             row("Channel A:", channelA.description),
             row("Channel B:", channelB.description),

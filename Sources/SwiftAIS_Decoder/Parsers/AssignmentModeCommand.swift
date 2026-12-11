@@ -57,6 +57,7 @@ public struct AssignmentModeCommand: AISMessage {
     public func description() -> String {
         var rows: [String] = [
             "*** \(messageType.description) (Type \(messageType.rawValue)) ***",
+            row("Repeat Indicator:", "\(repeatIndicator)"),
             row("MMSI:", mmsiNumber.description),
             row("Assigned MMSI:", destination1.description),
             row("Assignment:", assignmentDescription(offset: offset1, increment: increment1))
